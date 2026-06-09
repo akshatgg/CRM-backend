@@ -5,7 +5,6 @@ Reads DATABASE_URL from the environment and uses the shared `Base.metadata`
 """
 
 import asyncio
-import os
 from logging.config import fileConfig
 
 from alembic import context
@@ -15,7 +14,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 # Import the metadata target. `app.models` should import every model module so
 # that all tables are registered on Base.metadata for autogenerate.
-from app.core.database import Base  # noqa: E402
+from app.core.database import Base, get_database_url  # noqa: E402
 import app.models  # noqa: E402,F401
 
 config = context.config
@@ -27,12 +26,9 @@ target_metadata = Base.metadata
 
 
 def _get_url() -> str:
-    url = os.getenv("DATABASE_URL", "postgresql://postgres:postgres@localhost:54322/crm")
-    if url.startswith("postgresql://"):
-        url = url.replace("postgresql://", "postgresql+asyncpg://", 1)
-    elif url.startswith("postgres://"):
-        url = url.replace("postgres://", "postgresql+asyncpg://", 1)
-    return url
+    # Resolves DATABASE_URL from .env (via pydantic settings) and normalizes
+    # it to the asyncpg driver.
+    return get_database_url()
 
 
 def run_migrations_offline() -> None:

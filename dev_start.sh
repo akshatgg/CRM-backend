@@ -39,7 +39,7 @@ done
 # ── 3. Environment + migrations ───────────────────────────────────
 echo -e "${YELLOW}[3/4] Running database migrations...${NC}"
 if [ -f .env ]; then set -a; source .env; set +a; fi
-export DATABASE_URL="${DATABASE_URL:-postgresql://postgres:postgres@localhost:54322/crm}"
+export DATABASE_URL="${DATABASE_URL:-postgresql://postgres:postgres@localhost:54324/crm}"
 export ENVIRONMENT="${ENVIRONMENT:-local}"
 poetry run alembic upgrade head
 echo -e "${GREEN}✓ Migrations applied${NC}"
@@ -54,7 +54,7 @@ fi
 echo ""
 echo -e "${GREEN}Services:${NC}"
 echo -e "  • API:        http://localhost:8000   (docs: /docs)"
-echo -e "  • PostgreSQL: postgresql://postgres:postgres@localhost:54322/crm"
+echo -e "  • PostgreSQL: postgresql://postgres:postgres@localhost:54324/crm"
 echo -e "  • Redis:      redis://localhost:6379"
 echo ""
 

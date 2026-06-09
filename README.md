@@ -41,10 +41,42 @@ Each feature module follows the same four-file convention:
 ## Quick start
 ```bash
 cp .env.example .env
-./dev_start.sh
+./dev_start.sh                       # deps + Docker Postgres/Redis + migrate + serve
+poetry run python -m scripts.seed    # create the first superadmin (one time)
 ```
 This installs deps, starts Docker Postgres + Redis, runs `alembic upgrade head`,
 and serves the API at http://localhost:8000 (docs at `/docs`).
+Postgres is published on host port **54324** (to coexist with other local DBs).
+
+## Auth & roles (multi-tenant)
+
+Two distinct concepts that share the word "company":
+- **`organization`** = a **tenant** (a company that *uses* the CRM). Every tenant-scoped row carries `organization_id`.
+- **`companies`** = CRM *account records* inside a tenant (a future domain module).
+
+Three roles:
+
+| Role | Scope | Can |
+|---|---|---|
+| `superadmin` | platform (no org) | create organizations (+ their first admin), list all orgs |
+| `admin` | one organization | create/list users in their own org |
+| `user` | one organization | use the CRM (no user/credential management) |
+
+Provisioning chain: **superadmin → creates org + admin → admin creates users.**
+
+Endpoints (all under `/api/v1`):
+
+| Method | Path | Who |
+|---|---|---|
+| `POST` | `/auth/login` | anyone (email as `username`, form-encoded) → JWT |
+| `GET`  | `/auth/me` | any authenticated user |
+| `POST` | `/auth/users` | admin (creates user in own org) |
+| `GET`  | `/auth/users` | admin (lists own-org users) |
+| `POST` | `/organizations` | superadmin (org + first admin) |
+| `GET`  | `/organizations` | superadmin |
+
+Seed superadmin credentials come from `SUPERADMIN_EMAIL` / `SUPERADMIN_PASSWORD`
+(`.env`). **Change them before any real deployment.**
 
 ## Migrations
 ```bash

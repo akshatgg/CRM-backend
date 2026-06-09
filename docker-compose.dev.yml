@@ -4,7 +4,7 @@ services:
     image: postgres:16-alpine
     container_name: crm-postgres
     ports:
-      - "54322:5432"  # mapped to a non-default host port to avoid conflicts
+      - "54324:5432"  # mapped to a non-default host port to avoid conflicts
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres

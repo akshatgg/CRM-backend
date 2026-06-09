@@ -20,8 +20,9 @@ email-validator = "^2.1.0"
 python-dotenv = "^1.2.2"
 python-multipart = "^0.0.29"
 pyjwt = { extras = ["crypto"], version = "^2.12.1" }
-passlib = { extras = ["bcrypt"], version = "^1.7.4" }
 redis = "^7.4.0"
+greenlet = "^3.5.0"
+bcrypt = "^5.0.0"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^9.0.3"
