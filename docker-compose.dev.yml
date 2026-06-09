@@ -1,0 +1,44 @@
+services:
+  # PostgreSQL database (Dockerized for local dev)
+  postgres-db:
+    image: postgres:16-alpine
+    container_name: crm-postgres
+    ports:
+      - "54322:5432"  # mapped to a non-default host port to avoid conflicts
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: crm
+    volumes:
+      - crm_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d crm"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - crm-network
+
+  # Redis (sessions / caching)
+  redis:
+    image: redis:7-alpine
+    container_name: crm-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - crm_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - crm-network
+
+volumes:
+  crm_postgres_data:
+  crm_redis_data:
+
+networks:
+  crm-network:
+    driver: bridge

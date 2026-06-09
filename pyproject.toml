@@ -1,0 +1,53 @@
+[tool.poetry]
+name = "crm-backend"
+version = "0.1.0"
+description = "CRM Backend — FastAPI + SQLAlchemy (async) + Alembic"
+authors = ["Akshat <akshat@vibemonitor.ai>"]
+package-mode = false
+requires-poetry = "==2.2.1"
+
+[tool.poetry.dependencies]
+python = "^3.12"
+fastapi = "^0.136.1"
+uvicorn = { extras = ["standard"], version = "^0.47.0" }
+sqlalchemy = "^2.0.49"
+asyncpg = "^0.31.0"
+alembic = "^1.18.4"
+psycopg2-binary = "^2.9.12"          # used by Alembic's sync migration runner
+pydantic = "^2.11.7"
+pydantic-settings = "^2.14.1"
+email-validator = "^2.1.0"
+python-dotenv = "^1.2.2"
+python-multipart = "^0.0.29"
+pyjwt = { extras = ["crypto"], version = "^2.12.1" }
+passlib = { extras = ["bcrypt"], version = "^1.7.4" }
+redis = "^7.4.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^9.0.3"
+pytest-asyncio = "^1.3.0"
+httpx = "^0.28.1"
+aiosqlite = "^0.22.1"
+ruff = "^0.15.13"
+black = "^26.5.1"
+isort = "^8.0.1"
+mypy = "^2.1.0"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.isort]
+profile = "black"
+
+[tool.mypy]
+explicit_package_bases = true
+mypy_path = "."
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
